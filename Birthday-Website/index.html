@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday! 🎂</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Playfair Display (display) + Nunito (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       MUSIC TOGGLE — floats above all screens
+  ═══════════════════════════════════════════════ -->
+  <button id="music-btn" class="music-btn" aria-label="Toggle music" title="Toggle background music">
+    🎵
+  </button>
+
+  <!-- Hidden audio element — replace src with your own .mp3 -->
+  <audio id="bg-music" loop>
+    <!--
+      REPLACE THIS: Add a royalty-free birthday tune here.
+      Example: <source src="assets/happy-birthday.mp3" type="audio/mpeg" />
+      Free music: https://pixabay.com/music/search/birthday/
+    -->
+    <source src="Birthday-Website\assets\nastelbom-happy-birthday-471481.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ═══════════════════════════════════════════════
+       CONFETTI CANVAS — rendered behind all screens
+  ═══════════════════════════════════════════════ -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN 1 — WELCOME
+  ═══════════════════════════════════════════════ -->
+  <section id="screen-welcome" class="screen active">
+    <!-- Animated balloons -->
+    <div class="balloons" aria-hidden="true">
+      <div class="balloon b1">🎈</div>
+      <div class="balloon b2">🎈</div>
+      <div class="balloon b3">🎀</div>
+      <div class="balloon b4">🎈</div>
+      <div class="balloon b5">🎉</div>
+    </div>
+
+    <div class="screen-content welcome-content">
+      <p class="eyebrow">A very special day</p>
+      <h1 class="welcome-title">
+        <span class="line"></span>
+        <span class="line name-highlight">
+          <!--
+            REPLACE THIS: Change "Priya" to the birthday person's name.
+          -->
+         Happiest Birthday Chauhan! 🌸
+        </span>
+      </h1>
+      <p class="welcome-sub">Something magical is waiting for you…(bahot mehnat lagi hai bnane mein)</p>
+      <button class="btn-primary" id="btn-open-gift" onclick="goTo('screen-gift')">
+        Open Your Surprise →
+      </button>
+    </div>
+
+    <!-- Floating stars decoration -->
+    <div class="stars" aria-hidden="true">
+      <span class="star s1">✦</span>
+      <span class="star s2">✦</span>
+      <span class="star s3">✦</span>
+      <span class="star s4">✦</span>
+      <span class="star s5">✦</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN 2 — OPEN GIFT
+  ═══════════════════════════════════════════════ -->
+  <section id="screen-gift" class="screen">
+    <div class="screen-content gift-content">
+      <p class="eyebrow">A gift, just for you</p>
+      <div class="gift-box" id="gift-box" onclick="openGift()" title="Click to open!">
+        <div class="gift-lid" id="gift-lid">
+          <div class="ribbon-h"></div>
+          <div class="ribbon-v"></div>
+          <div class="bow">🎀</div>
+        </div>
+        <div class="gift-body">
+          <div class="ribbon-body"></div>
+        </div>
+        <p class="gift-hint">Click me!(Araam se, bakchodi nahii bilkul bhi)
+        </p>
+      </div>
+      <div id="gift-revealed" class="gift-revealed hidden">
+        <div class="gift-emoji">🎂✨</div>
+        <p class="gift-msg">Your birthday message awaits inside…(padh liyo man kre toh)</p>
+        <button class="btn-primary" onclick="goTo('screen-message')">Read Your Message →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN 3 — BIRTHDAY MESSAGE (typewriter)
+  ═══════════════════════════════════════════════ -->
+  <section id="screen-message" class="screen">
+    <div class="screen-content message-content">
+      <p class="eyebrow">From the heart</p>
+      <h2 class="message-title">A note for you 💌</h2>
+
+      <!-- Typewriter text container -->
+      <div class="typewriter-wrap">
+        <p id="typewriter-text" class="typewriter-text"></p>
+        <span class="cursor" id="cursor">|</span>
+      </div>
+
+      <!-- This button appears after typewriter finishes -->
+      <button class="btn-primary hidden" id="btn-to-gallery" onclick="goTo('screen-gallery')">
+        See Our Memories →
+      </button>
+    </div>
+
+    <!-- Decorative petals -->
+    <div class="petals" aria-hidden="true">
+      <span class="petal p1">🌸</span>
+      <span class="petal p2">🌷</span>
+      <span class="petal p3">🌸</span>
+      <span class="petal p4">🌺</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN 4 — PHOTO GALLERY
+  ═══════════════════════════════════════════════ -->
+  <section id="screen-gallery" class="screen">
+    <div class="screen-content gallery-content">
+      <p class="eyebrow">Our favourite moments</p>
+      <h2 class="gallery-title">Memory Lane 📸</h2>
+
+      <div class="gallery-slider" id="gallery-slider">
+
+        <!--
+          ══════════════════════════════════════════
+          REPLACE PHOTOS: Swap the src and alt attributes below
+          with your own images. You can also add more .gallery-card
+          divs following the same pattern.
+          ══════════════════════════════════════════
+        -->
+
+        <div class="gallery-card">
+          <!-- REPLACE: src="assets/photo1.jpg" alt="Your caption here" -->
+          <img src="Birthday-Website\assets\img1.jpeg" alt="Memory 1 — replace with your photo" loading="lazy" />
+          <div class="card-caption">
+            <!-- REPLACE: Write your own caption -->
+            That golden night we'll never forget.✨
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <!-- REPLACE: src="assets/photo2.jpg" -->
+          <img src="Birthday-Website\assets\img2.jpeg" alt="Memory 2 — replace with your photo" loading="lazy" />
+          <div class="card-caption">
+            <!-- REPLACE caption -->
+            The golden time, Boards k exam aur bakchodi.
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <!-- REPLACE: src="assets/photo3.jpg" -->
+          <img src="Birthday-Website\assets\img3.jpeg" alt="Memory 3 — replace with your photo" loading="lazy" />
+          <div class="card-caption">
+            <!-- REPLACE caption -->
+             Laughter that echoed for miles (aadhi gaadi wali police) 😄
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <!-- REPLACE: src="assets/photo4.jpg" -->
+          <img src="Birthday-Website\assets\img4.jpeg" alt="Memory 4 — replace with your photo" loading="lazy" />
+          <div class="card-caption">
+            <!-- REPLACE caption -->
+             Everyone in a single frame again.
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <!-- REPLACE: src="assets/photo5.jpg" -->
+          <img src="Birthday-Website\assets\img5.jpeg" alt="Memory 5 — replace with your photo" loading="lazy" />
+          <div class="card-caption">
+            <!-- REPLACE caption -->
+            Just before our long distance started💛
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slider navigation dots -->
+      <div class="slider-dots" id="slider-dots"></div>
+
+      <!-- Slider arrow buttons -->
+      <div class="slider-arrows">
+        <button class="arrow-btn" id="prev-btn" onclick="slideGallery(-1)" aria-label="Previous">&#8592;</button>
+        <button class="arrow-btn" id="next-btn" onclick="slideGallery(1)" aria-label="Next">&#8594;</button>
+      </div>
+
+      <button class="btn-primary" style="margin-top:2rem" onclick="goTo('screen-final')">
+        One Last Surprise 🎉 (Kuchh khaas nahii hai lower your expectations)
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN 5 — FINAL CELEBRATION
+  ═══════════════════════════════════════════════ -->
+  <section id="screen-final" class="screen">
+    <div class="screen-content final-content">
+
+      <!-- Glowing cake emoji -->
+      <div class="cake-wrap" aria-hidden="true">
+        <div class="cake-glow"></div>
+        <div class="cake-emoji">🎂</div>
+      </div>
+
+      <h1 class="final-title">
+        <!--
+          REPLACE: Change "Priya" to the birthday person's name.
+        -->
+        Happy Birthday,<br /><span class="final-name">Aditya!</span>
+      </h1>
+
+      <p class="final-sub">
+        <!--
+          REPLACE: Write your own heartfelt closing line.
+        -->
+        May every day be as bright as your shiny bald(Semi-bald) head.<br />
+        Wishing you a year filled with joy, love(Mil jaye hopefully), and endless adventure. 🌟
+        Baaki don't forget about my remaining treat.
+      </p>
+
+      <!-- Animated candles -->
+      <div class="candles" aria-hidden="true">
+        <span class="candle c1">🕯️</span>
+        <span class="candle c2">🕯️</span>
+        <span class="candle c3">🕯️</span>
+      </div>
+
+      <button class="btn-celebrate" onclick="launchCelebration()">
+        🎊 Celebrate! 🎊
+      </button>
+
+      <p class="restart-link">
+        <a href="#" onclick="restartExperience(); return false;">↩ Start over</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Progress dots (bottom navigation) -->
+  <nav class="progress-nav" aria-label="Step progress">
+    <button class="progress-dot active" onclick="goTo('screen-welcome')" aria-label="Welcome"></button>
+    <button class="progress-dot" onclick="goTo('screen-gift')" aria-label="Gift"></button>
+    <button class="progress-dot" onclick="goTo('screen-message')" aria-label="Message"></button>
+    <button class="progress-dot" onclick="goTo('screen-gallery')" aria-label="Gallery"></button>
+    <button class="progress-dot" onclick="goTo('screen-final')" aria-label="Celebration"></button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
